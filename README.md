@@ -2,13 +2,7 @@
 
 Sistema de escritorio en Python y SQLite para gestionar una refaccionaria de motos. Proyecto personal en desarrollo
 
-## Funciones 
-- panel de control
-- inventario
-- ventas
-- apartados 
-
-## funciones
+## Funciones
 - Panel de control con resumen de ventas y alertas 
 - Inventario con alertas de stock bajo y agotado
 - Ventas y apartados
