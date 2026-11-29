@@ -12,5 +12,5 @@ Sistema de escritorio en Python y SQLite para gestionar una refaccionaria de mot
 - Configuración de nombre del negocio, moneda, stock mínimo, idioma español e inglés, y tema claro u oscuro
 
 ## Capturas 
-![Panel de control](capturas/panel.png)
+![Panel de control](capturas/Panel.png)
 
