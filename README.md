@@ -13,4 +13,11 @@ Sistema de escritorio en Python y SQLite para gestionar una refaccionaria de mot
 
 ## Capturas 
 ![Panel de control](capturas/Panel.png)
-
+![Inventario](capturas/Inventario.png)
+![Ventas](capturas/Ventas.png)
+![Apartados](capturas/Apartados.png)
+![Clientes](capturas/Clientes.png)
+![Proveedores](capturas/Proveedores.png)
+![Sucursales](capturas/Sucursales.png)
+![Reportes](capturas/Reportes.png)
+![Configuracion](capturas/Configuracion.png)
