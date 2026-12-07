@@ -216,3 +216,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+config/db_config.json
+
+# Datos locales
+*.db
+exports/
+assets/productos/
