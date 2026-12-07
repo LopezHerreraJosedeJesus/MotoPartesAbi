@@ -1,6 +1,8 @@
 # MotoPartesAbi
 
-Sistema de escritorio en Python y SQLite para gestionar una refaccionaria de motos. Proyecto personal en desarrollo, versión 1.0.
+Sistema de escritorio en Python y MySQL para gestionar una refaccionaria de motos. Proyecto personal en desarrollo, versión 1.0.
+
+Estado: en migración de SQLite a MySQL.
 
 ## Funciones actuales
 
@@ -35,16 +37,25 @@ Sistema de escritorio en Python y SQLite para gestionar una refaccionaria de mot
 
 ## Tecnologías
 
-Python, SQLite, CustomTkinter, openpyxl y matplotlib
+Python, MySQL, CustomTkinter, openpyxl y matplotlib
 
 ## Requisitos
 
 - Windows 10 u 11
 - Python 3.8 o superior
+- MySQL Server 8.0 o superior
 
 ## Instalación
 
-1. Instala Python desde python.org y marca la casilla "Add Python to PATH".
-2. Descarga o clona este repositorio.
-3. En una terminal, dentro de la carpeta del proyecto, ejecuta: pip install -r requirements.txt
-4. Ejecuta: python main.py
+1. Instala Python desde python.org y marca la casilla "Add to PATH".
+2. Instala MySQL Server y abre MySQL Workbench o la línea de comandos de MySQL.
+3. Crea la base de datos y el usuario:
+
+        CREATE DATABASE motopartes CHARACTER SET utf8mb4;
+        CREATE USER 'motopartes'@'localhost' IDENTIFIED BY 'tu_contraseña';
+        GRANT ALL PRIVILEGES ON motopartes.* TO 'motopartes'@'localhost';
+
+4. Descarga o clona este repositorio.
+5. Copia `config/db_config.example.json` como `config/db_config.json` y escribe ahí tu contraseña.
+6. En una terminal, dentro de la carpeta del proyecto, ejecuta: pip install -r requirements.txt
+7. Ejecuta: python main.py
