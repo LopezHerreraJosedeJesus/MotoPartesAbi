@@ -2,7 +2,7 @@ import customtkinter as ctk
 from database.db import conectar
 import os
 import json
-import sqlite3
+import mysql.connector
 
 
 def get_idioma():
@@ -92,14 +92,14 @@ def sucursal_duplicada(nombre, sucursal_id=None):
         cursor.execute("""
             SELECT id
             FROM sucursales
-            WHERE LOWER(nombre)=LOWER(?)
-            AND id != ?
+            WHERE LOWER(nombre)=LOWER(%s)
+            AND id != %s
         """, (nombre, sucursal_id))
     else:
         cursor.execute("""
             SELECT id
             FROM sucursales
-            WHERE LOWER(nombre)=LOWER(?)
+            WHERE LOWER(nombre)=LOWER(%s)
         """, (nombre,))
 
     existe = cursor.fetchone()
@@ -186,10 +186,10 @@ def mostrar_tabla(content, recargar, filtro=""):
             cursor.execute("""
                 SELECT id, nombre, direccion, telefono, gerente, activa
                 FROM sucursales
-                WHERE nombre LIKE ?
-                   OR direccion LIKE ?
-                   OR telefono LIKE ?
-                   OR gerente LIKE ?
+                WHERE nombre LIKE %s
+                   OR direccion LIKE %s
+                   OR telefono LIKE %s
+                   OR gerente LIKE %s
                 ORDER BY activa DESC, nombre ASC
             """, (
                 f"%{filtro}%",
@@ -372,7 +372,7 @@ def nueva_sucursal(callback):
             cursor.execute("""
                 INSERT INTO sucursales
                 (nombre, direccion, telefono, gerente, activa)
-                VALUES (?, ?, ?, ?, ?)
+                VALUES (%s, %s, %s, %s, %s)
             """, (
                 nombre,
                 direccion,
@@ -387,7 +387,7 @@ def nueva_sucursal(callback):
             ventana.destroy()
             callback()
 
-        except sqlite3.Error as e:
+        except mysql.connector.Error as e:
             mostrar_alerta("Error BD", str(e), ventana)
 
     ventana.bind("<Return>", guardar)
@@ -504,12 +504,12 @@ def editar_sucursal(sucursal_id, callback):
 
             cursor.execute("""
                 UPDATE sucursales
-                SET nombre=?,
-                    direccion=?,
-                    telefono=?,
-                    gerente=?,
-                    activa=?
-                WHERE id=?
+                SET nombre=%s,
+                    direccion=%s,
+                    telefono=%s,
+                    gerente=%s,
+                    activa=%s
+                WHERE id=%s
             """, (
                 nombre,
                 direccion,
@@ -525,7 +525,7 @@ def editar_sucursal(sucursal_id, callback):
             ventana.destroy()
             callback()
 
-        except sqlite3.Error as e:
+        except mysql.connector.Error as e:
             mostrar_alerta("Error BD", str(e), ventana)
 
     ventana.bind("<Return>", guardar)
@@ -545,7 +545,7 @@ def borrar_sucursal(sucursal_id, callback):
             conn = conectar()
             cursor = conn.cursor()
 
-            cursor.execute("DELETE FROM sucursales WHERE id=?", (sucursal_id,))
+            cursor.execute("DELETE FROM sucursales WHERE id=%s", (sucursal_id,))
 
             conn.commit()
             conn.close()
