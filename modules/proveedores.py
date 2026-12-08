@@ -3,7 +3,7 @@ from database.db import conectar
 import os
 import json
 import re
-import sqlite3
+import mysql.connector
 import webbrowser
 from urllib.parse import quote
 
@@ -182,12 +182,12 @@ def proveedor_duplicado(nombre, proveedor_id=None):
 
     if proveedor_id:
         cursor.execute(
-            "SELECT id FROM proveedores WHERE LOWER(nombre)=LOWER(?) AND id != ?",
+            "SELECT id FROM proveedores WHERE LOWER(nombre)=LOWER(%s) AND id != %s",
             (nombre, proveedor_id)
         )
     else:
         cursor.execute(
-            "SELECT id FROM proveedores WHERE LOWER(nombre)=LOWER(?)",
+            "SELECT id FROM proveedores WHERE LOWER(nombre)=LOWER(%s)",
             (nombre,)
         )
 
@@ -323,13 +323,13 @@ def mostrar_tabla(content, recargar, filtro=""):
             cursor.execute("""
                 SELECT id, nombre, telefono, email, direccion, notas, whatsapp, categoria
                 FROM proveedores
-                WHERE nombre LIKE ?
-                   OR telefono LIKE ?
-                   OR email LIKE ?
-                   OR direccion LIKE ?
-                   OR notas LIKE ?
-                   OR whatsapp LIKE ?
-                   OR categoria LIKE ?
+                WHERE nombre LIKE %s
+                   OR telefono LIKE %s
+                   OR email LIKE %s
+                   OR direccion LIKE %s
+                   OR notas LIKE %s
+                   OR whatsapp LIKE %s
+                   OR categoria LIKE %s
                 ORDER BY nombre ASC
             """, (
                 f"%{filtro}%",
@@ -562,7 +562,7 @@ def nuevo_proveedor(callback):
             cursor.execute("""
                 INSERT INTO proveedores
                 (nombre, telefono, whatsapp, email, direccion, categoria, notas)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                VALUES (%s, %s, %s, %s, %s, %s, %s)
             """, (
                 nombre,
                 telefono,
@@ -578,7 +578,7 @@ def nuevo_proveedor(callback):
             ventana.destroy()
             callback()
 
-        except sqlite3.Error as e:
+        except mysql.connector.Error as e:
             mostrar_alerta("Error BD", str(e), ventana)
 
     ventana.bind("<Return>", guardar)
@@ -603,7 +603,7 @@ def editar_proveedor(proveedor_id, callback):
         cursor.execute("""
             SELECT id, nombre, telefono, whatsapp, email, direccion, categoria, notas
             FROM proveedores
-            WHERE id=?
+            WHERE id=%s
         """, (proveedor_id,))
 
         p = cursor.fetchone()
@@ -702,14 +702,14 @@ def editar_proveedor(proveedor_id, callback):
 
             cursor.execute("""
                 UPDATE proveedores
-                SET nombre=?,
-                    telefono=?,
-                    whatsapp=?,
-                    email=?,
-                    direccion=?,
-                    categoria=?,
-                    notas=?
-                WHERE id=?
+                SET nombre=%s,
+                    telefono=%s,
+                    whatsapp=%s,
+                    email=%s,
+                    direccion=%s,
+                    categoria=%s,
+                    notas=%s
+                WHERE id=%s
             """, (
                 nombre,
                 telefono,
@@ -726,7 +726,7 @@ def editar_proveedor(proveedor_id, callback):
             ventana.destroy()
             callback()
 
-        except sqlite3.Error as e:
+        except mysql.connector.Error as e:
             mostrar_alerta("Error BD", str(e), ventana)
 
     ventana.bind("<Return>", guardar)
@@ -745,7 +745,7 @@ def borrar_proveedor(proveedor_id, callback):
         try:
             conn = conectar()
             cursor = conn.cursor()
-            cursor.execute("DELETE FROM proveedores WHERE id=?", (proveedor_id,))
+            cursor.execute("DELETE FROM proveedores WHERE id=%s", (proveedor_id,))
             conn.commit()
             conn.close()
             callback()
